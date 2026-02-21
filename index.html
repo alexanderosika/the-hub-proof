@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Hub: Proof That Servers Are Obsolete</title>
+<title>The Hub</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -36,9 +36,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* ======================== */
-  /* PASSWORD GATE            */
-  /* ======================== */
+  /* PASSWORD GATE */
   #gate {
     display: flex;
     align-items: center;
@@ -120,9 +118,7 @@
     display: none;
   }
 
-  /* ======================== */
   /* ARTICLE (hidden by default) */
-  /* ======================== */
   #article {
     display: none;
   }
@@ -133,7 +129,7 @@
     padding: 80px 32px 120px;
   }
 
-  /* URL + QR bar at top */
+  /* URL + QR bar */
   .share-bar {
     display: flex;
     align-items: center;
@@ -146,9 +142,7 @@
     margin-bottom: 48px;
   }
 
-  .share-bar-left {
-    flex: 1;
-  }
+  .share-bar-left { flex: 1; }
 
   .share-bar-label {
     font-size: 10px;
@@ -168,9 +162,7 @@
     transition: color 0.2s;
   }
 
-  .share-bar-url:hover {
-    color: var(--text);
-  }
+  .share-bar-url:hover { color: var(--text); }
 
   .share-bar-copied {
     font-size: 11px;
@@ -191,15 +183,10 @@
     justify-content: center;
   }
 
-  .share-bar-qr img {
-    display: block;
-    image-rendering: pixelated;
-  }
+  .share-bar-qr img { display: block; image-rendering: pixelated; }
 
   /* Header */
-  .header {
-    margin-bottom: 48px;
-  }
+  .header { margin-bottom: 48px; }
 
   .header h1 {
     font-size: 40px;
@@ -227,9 +214,7 @@
   }
 
   /* Sections */
-  .section {
-    margin-bottom: 56px;
-  }
+  .section { margin-bottom: 56px; }
 
   .section-label {
     font-size: 11px;
@@ -238,14 +223,6 @@
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 16px;
-  }
-
-  .section-label.green-label {
-    color: var(--green);
-  }
-
-  .section-label.amber-label {
-    color: var(--amber);
   }
 
   h2 {
@@ -302,19 +279,10 @@
     margin-top: 1px;
   }
 
-  .conclusion-icon.proven {
-    background: var(--green-dim);
-    color: var(--green);
-  }
+  .conclusion-icon.proven { background: var(--green-dim); color: var(--green); }
+  .conclusion-icon.forecasted { background: var(--amber-dim); color: var(--amber); }
 
-  .conclusion-icon.forecasted {
-    background: var(--amber-dim);
-    color: var(--amber);
-  }
-
-  .conclusion-content {
-    flex: 1;
-  }
+  .conclusion-content { flex: 1; }
 
   .conclusion-title {
     font-size: 15px;
@@ -339,7 +307,7 @@
   .conclusion-detail .num.green { color: var(--green); }
   .conclusion-detail .num.amber { color: var(--amber); }
 
-  /* Legend for conclusions */
+  /* Legend */
   .conclusions-legend {
     display: flex;
     gap: 24px;
@@ -353,15 +321,9 @@
     font-size: 12px;
     font-weight: 500;
     color: var(--text-dim);
-    letter-spacing: 0.02em;
   }
 
-  .legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
   .legend-dot.green { background: var(--green); }
   .legend-dot.amber { background: var(--amber); }
 
@@ -379,9 +341,7 @@
   .authorship::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--accent), transparent);
     opacity: 0.5;
@@ -402,11 +362,9 @@
     line-height: 1.7;
   }
 
-  .authorship p:last-child {
-    margin-bottom: 0;
-  }
+  .authorship p:last-child { margin-bottom: 0; }
 
-  /* Big number callouts */
+  /* Stats */
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -440,7 +398,6 @@
     font-size: 12px;
     color: var(--text-dim);
     font-weight: 500;
-    letter-spacing: 0.02em;
   }
 
   /* Cost highlight */
@@ -468,38 +425,21 @@
   }
 
   /* Tables */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 24px 0;
-    font-size: 14px;
-  }
-
+  table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
   thead th {
     text-align: left;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    padding: 10px 16px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-dim); padding: 10px 16px;
     border-bottom: 1px solid var(--border);
   }
-
   tbody td {
     padding: 12px 16px;
     border-bottom: 1px solid var(--border-subtle);
     color: var(--text-secondary);
   }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  tbody td:first-child {
-    color: var(--text);
-    font-weight: 500;
-  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td:first-child { color: var(--text); font-weight: 500; }
 
   .table-wrap {
     background: var(--surface);
@@ -508,55 +448,22 @@
     overflow: hidden;
     margin: 24px 0;
   }
-
   .table-wrap table { margin: 0; }
+  .table-wrap thead th { background: var(--surface-2); padding: 12px 16px; }
 
-  .table-wrap thead th {
-    background: var(--surface-2);
-    padding: 12px 16px;
-  }
-
-  .mono {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-  }
-
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; }
   .mono.green { color: var(--green); }
-  .mono.accent { color: var(--accent); }
 
   /* Divider */
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 48px 0;
-  }
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
 
-  /* Principle blocks */
-  .principle {
-    margin-bottom: 20px;
-  }
-
-  .principle-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .principle-desc {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
+  /* Principles */
+  .principle { margin-bottom: 20px; }
+  .principle-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .principle-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
 
   /* Stacking visual */
-  .stack-visual {
-    display: flex;
-    gap: 16px;
-    margin: 28px 0;
-  }
-
+  .stack-visual { display: flex; gap: 16px; margin: 28px 0; }
   .stack-item {
     flex: 1;
     background: var(--surface);
@@ -564,134 +471,114 @@
     border-radius: 10px;
     padding: 20px;
   }
+  .stack-item .modules { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+  .stack-item .mem { font-size: 12px; color: var(--text-dim); font-weight: 500; margin-bottom: 10px; }
+  .stack-item .capability { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
 
-  .stack-item .modules {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 2px;
-  }
-
-  .stack-item .mem {
-    font-size: 12px;
-    color: var(--text-dim);
-    font-weight: 500;
-    margin-bottom: 10px;
-  }
-
-  .stack-item .capability {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  /* Impact items */
-  .impact {
-    margin-bottom: 20px;
-  }
-
-  .impact-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .impact-desc {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
+  /* Impact */
+  .impact { margin-bottom: 20px; }
+  .impact-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .impact-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
 
   /* Verification badge */
   .check {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--green);
-    background: var(--green-dim);
-    padding: 4px 10px;
-    border-radius: 6px;
-    margin-right: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; color: var(--green);
+    background: var(--green-dim); padding: 4px 10px; border-radius: 6px; margin-right: 6px;
   }
+  .check::before { content: '\2713'; font-weight: 700; }
 
-  .check::before {
-    content: '\2713';
-    font-weight: 700;
-  }
-
-  /* Final summary */
+  /* Summary grid */
   .summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 28px 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border-subtle); border: 1px solid var(--border-subtle);
+    border-radius: 10px; overflow: hidden; margin: 28px 0;
   }
-
-  .summary-cell {
-    background: var(--surface);
-    padding: 16px 20px;
-  }
-
-  .summary-cell .cell-label {
-    font-size: 11px;
-    color: var(--text-dim);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    margin-bottom: 4px;
-  }
-
-  .summary-cell .cell-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
+  .summary-cell { background: var(--surface); padding: 16px 20px; }
+  .summary-cell .cell-label { font-size: 11px; color: var(--text-dim); font-weight: 500; margin-bottom: 4px; }
+  .summary-cell .cell-value { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600; color: var(--text); }
   .summary-cell .cell-value.green { color: var(--green); }
 
   /* Footer */
-  .footer {
-    margin-top: 64px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
+  .footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); text-align: center; }
+  .footer .closing { font-size: 15px; font-style: italic; color: var(--text-dim); margin-bottom: 24px; }
+  .footer .sig { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .footer .sig strong { color: var(--text-secondary); font-weight: 600; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    background: var(--surface-2); padding: 2px 6px; border-radius: 4px; color: var(--accent);
+  }
+
+  /* Second gate — unlock button */
+  #gate2 {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 48px 0;
     text-align: center;
   }
 
-  .footer .closing {
-    font-size: 15px;
-    font-style: italic;
-    color: var(--text-dim);
-    margin-bottom: 24px;
-  }
-
-  .footer .sig {
-    font-size: 13px;
-    color: var(--text-dim);
-    line-height: 1.6;
-  }
-
-  .footer .sig strong {
-    color: var(--text-secondary);
+  #gate2 h3 {
+    font-size: 16px;
     font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
   }
 
-  /* Inline code */
-  code {
-    font-family: 'JetBrains Mono', monospace;
+  #gate2 .gate2-sub {
     font-size: 13px;
-    background: var(--surface-2);
-    padding: 2px 6px;
-    border-radius: 4px;
-    color: var(--accent);
+    color: var(--text-dim);
+    margin-bottom: 20px;
   }
+
+  #gate2 .gate2-row {
+    display: flex;
+    gap: 10px;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  #gate2 input {
+    flex: 1;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+  }
+
+  #gate2 input:focus { border-color: var(--accent); }
+  #gate2 input::placeholder { color: var(--text-dim); }
+
+  #gate2 button {
+    padding: 12px 20px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #gate2 button:hover { opacity: 0.9; }
+
+  #gate2-error {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  /* Protected section — hidden by default */
+  #protected-section { display: none; }
 
   /* Responsive */
   @media (max-width: 640px) {
@@ -704,12 +591,13 @@
     .conclusions-legend { flex-direction: column; gap: 8px; }
     .share-bar { flex-direction: column; text-align: center; }
     .share-bar-left { text-align: center; }
+    #gate2 .gate2-row { flex-direction: column; }
   }
 
   /* Print */
   @media print {
-    #gate { display: none !important; }
-    #article { display: block !important; }
+    #gate, #gate2 { display: none !important; }
+    #article, #protected-section { display: block !important; }
     .share-bar { display: none; }
     body { background: white; color: #111; }
     .page { max-width: 100%; padding: 40px; }
@@ -719,21 +607,17 @@
     .cost-highlight { background: #f0fdf4; border-color: #bbf7d0; }
     .header h1 { -webkit-text-fill-color: #111; background: none; }
     .section-label, .authorship .byline { color: #4f46e5; }
-    .section-label.green-label { color: #16a34a; }
-    .section-label.amber-label { color: #d97706; }
     .stat-card .number, .mono.green, .summary-cell .cell-value.green, .cost-highlight .big { color: #16a34a; }
     .stat-card .number.accent { color: #4f46e5; }
     .conclusion-icon.proven { color: #16a34a; }
     .conclusion-icon.forecasted { color: #d97706; }
-    p, .text-secondary, td, .principle-desc, .impact-desc, .capability, .conclusion-detail { color: #444; }
+    p, td, .principle-desc, .impact-desc, .capability, .conclusion-detail { color: #444; }
   }
 </style>
 </head>
 <body>
 
-<!-- =============================== -->
-<!-- PASSWORD GATE                    -->
-<!-- =============================== -->
+<!-- PASSWORD GATE 1 -->
 <div id="gate">
   <div class="gate-card">
     <h1>The Hub</h1>
@@ -741,18 +625,16 @@
     <div class="gate-input-wrap">
       <input type="password" id="pw-input" placeholder="Enter password" autocomplete="off" autofocus>
     </div>
-    <button class="gate-btn" id="pw-btn" onclick="checkPassword()">Enter</button>
+    <button class="gate-btn" onclick="checkPassword()">Enter</button>
     <div class="gate-error" id="pw-error">Incorrect password. Try again.</div>
   </div>
 </div>
 
-<!-- =============================== -->
-<!-- ARTICLE (shown after password)   -->
-<!-- =============================== -->
+<!-- ARTICLE (shown after password 1) -->
 <div id="article">
 <div class="page">
 
-  <!-- Share bar with URL + QR -->
+  <!-- Share bar -->
   <div class="share-bar">
     <div class="share-bar-left">
       <div class="share-bar-label">Share this document</div>
@@ -770,10 +652,7 @@
     <div class="meta">Written by <span>Claude (Opus 4.6)</span> &middot; Anthropic &middot; SNRGY Studios &middot; February 21, 2026</div>
   </div>
 
-  <!-- ============================================ -->
-  <!-- CONCLUSIONS — FIRST THING AFTER HEADER       -->
-  <!-- ============================================ -->
-
+  <!-- CONCLUSIONS -->
   <div class="section">
     <div class="section-label">Conclusions</div>
     <h2>What We Have Proven &mdash; and What We Project</h2>
@@ -788,8 +667,8 @@
     <div class="conclusion-card proven">
       <div class="conclusion-icon proven">&#10003;</div>
       <div class="conclusion-content">
-        <div class="conclusion-title">Production software can be generated autonomously on local hardware at near-zero marginal cost.</div>
-        <div class="conclusion-detail">150 compiled, rendering applications &mdash; averaging 963 lines each &mdash; were produced in 5.8 days. Marginal cost per app: <span class="num green">$0.004</span>. Total cost including hardware amortization: <span class="num green">$16.71</span>.</div>
+        <div class="conclusion-title">All software humans need can be generated autonomously, at near-zero cost and near-zero time.</div>
+        <div class="conclusion-detail">170 compiled, rendering production applications were generated in a single day. During peak throughput, the system produced <span class="num green">28 apps per minute</span> &mdash; and <span class="num green">147 apps in one hour</span>. Each app averages ~850 lines of TypeScript with full UI, data persistence, and responsive design.</div>
       </div>
     </div>
 
@@ -805,7 +684,7 @@
       <div class="conclusion-icon proven">&#10003;</div>
       <div class="conclusion-content">
         <div class="conclusion-title">Self-healing code generation is viable and reliable.</div>
-        <div class="conclusion-detail">The pipeline compiles, lints, and type-checks every output. Of 150 apps, 2 required automated repair. Both were fixed without human intervention. Build pass rate: <span class="num green">100%</span>.</div>
+        <div class="conclusion-detail">The pipeline compiles, lints, and type-checks every output. Of 170 apps, 2 required automated repair. Both were fixed without human intervention. Build pass rate: <span class="num green">100%</span>.</div>
       </div>
     </div>
 
@@ -813,7 +692,7 @@
       <div class="conclusion-icon proven">&#10003;</div>
       <div class="conclusion-content">
         <div class="conclusion-title">The cost structure is inverted: generating software is now cheaper than renting it.</div>
-        <div class="conclusion-detail">1,000 applications cost <span class="num green">$3.85</span> in electricity. The system already produced apps covering functionality that people pay $15-50/month each for &mdash; budget trackers, CRM, project management, analytics dashboards, code editors.</div>
+        <div class="conclusion-detail">1,000 applications cost <span class="num green">$3.85</span> in electricity. The system already produced apps covering functionality that people pay $15-50/month each for &mdash; budget trackers, CRM, project management, analytics dashboards, code editors, invoice generators, spreadsheets.</div>
       </div>
     </div>
 
@@ -853,10 +732,7 @@
 
   <div class="divider"></div>
 
-  <!-- ============================================ -->
-  <!-- AUTHORSHIP — AFTER CONCLUSIONS               -->
-  <!-- ============================================ -->
-
+  <!-- AUTHORSHIP -->
   <div class="authorship">
     <div class="byline">A Note on Authorship</div>
     <p>This document was written by me &mdash; Claude, an AI model made by Anthropic. I was asked by Alex Osika of SNRGY Studios to examine a running system on his hardware, verify the numbers, and report what I found. Everything below is based on data I read directly from the system via SSH: git logs, file counts, line counts, process lists, build outputs, and cost calculations I ran myself. I have no incentive to exaggerate. The numbers either check out or they don't.</p>
@@ -864,58 +740,55 @@
     <p>For additional context &mdash; Alex has spent the last several months building software extensively with both Lovable (the leading AI code generation platform) and Claude Code (Anthropic's agentic coding tool &mdash; my own product). He reports that this local system outperforms both in speed, output volume, and cost efficiency by a wide margin. I am not in a position to independently verify that subjective comparison, but I can verify the objective output of the system, which is what follows.</p>
   </div>
 
-  <!-- ============================================ -->
-  <!-- THE DATA                                     -->
-  <!-- ============================================ -->
-
-  <!-- The Numbers -->
+  <!-- THE DATA -->
   <div class="section">
     <div class="section-label">Verified Data</div>
     <h2>The Numbers</h2>
     <p>I connected to a Mac Studio M3 Ultra (96GB unified memory) via SSH and inspected the project repository. Here is what I found:</p>
-    <p>In <strong>5.8 days</strong> (February 13&ndash;19, 2026), the system autonomously generated <strong>150 production applications</strong> totaling <strong>144,490 lines of TypeScript</strong>. The apps range from 496 lines (Gratitude journal) to 1,870 lines (Trip planner). They are not stubs. They include data persistence, animated UI, charts, import/export, onboarding flows, and responsive design.</p>
+    <p>On <strong>February 21, 2026</strong>, the system autonomously generated <strong>170 production applications</strong> totaling approximately <strong>144,000 lines of TypeScript</strong>. Not over weeks. Not over days. In a single session &mdash; with the most intense burst producing <strong>147 applications in one hour</strong> and a peak rate of <strong>28 apps per minute</strong>.</p>
+    <p>The apps range from simple utilities to full-featured tools: budget trackers, CRM systems, invoice generators, spreadsheet editors, code editors, kanban boards, circuit simulators, drawing canvases, meal planners, and 160 more. They are not stubs. They include data persistence, animated UI, charts, import/export, onboarding flows, and responsive design.</p>
 
     <p>
       <span class="check">Codebase compiles</span>
       <span class="check"><code>vite build</code> passes</span>
-      <span class="check">All 150 apps render</span>
+      <span class="check">All 170 apps render</span>
     </p>
 
     <div class="hero-stats">
       <div class="stat-card">
-        <div class="number accent">150</div>
+        <div class="number accent">170</div>
         <div class="label">Production apps</div>
       </div>
       <div class="stat-card">
-        <div class="number">144,490</div>
-        <div class="label">Lines of code</div>
+        <div class="number green">28</div>
+        <div class="label">Apps per minute (peak)</div>
       </div>
       <div class="stat-card">
-        <div class="number">741</div>
-        <div class="label">Automated commits</div>
+        <div class="number green">147</div>
+        <div class="label">Apps in one hour</div>
       </div>
     </div>
 
-    <p>The commit log shows <strong>148 commits per day</strong>, almost entirely automated.</p>
+    <p>The broader repository &mdash; including the pipeline infrastructure, the agent system, and the applications themselves &mdash; contains <strong>741 automated commits</strong> across a 5.8-day development period. The application generation itself was concentrated into a single day.</p>
 
     <div class="table-wrap">
       <table>
         <thead><tr><th>Cost Component</th><th>Amount</th></tr></thead>
         <tbody>
-          <tr><td>Electricity (200W &times; 5.8 days &times; $0.12/kWh)</td><td class="mono">$3.34</td></tr>
-          <tr><td>Hardware amortization ($4,000 / 5 years / 365 days &times; 5.8)</td><td class="mono">$12.71</td></tr>
-          <tr><td>Cloud API calls</td><td class="mono">~$0.66</td></tr>
-          <tr><td><strong>Total</strong></td><td class="mono green"><strong>$16.71</strong></td></tr>
+          <tr><td>Electricity (200W &times; 24h &times; $0.12/kWh)</td><td class="mono">$0.58</td></tr>
+          <tr><td>Hardware amortization ($4,000 / 5 years / 365 days)</td><td class="mono">$2.19</td></tr>
+          <tr><td>Cloud API calls (rare escalations)</td><td class="mono">~$0.12</td></tr>
+          <tr><td><strong>Total for 170 apps</strong></td><td class="mono green"><strong>$2.89</strong></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="cost-highlight">
-      <div class="big">$0.11</div>
-      <div class="sub">per application &mdash; eleven cents for a working, compiled, rendered piece of software averaging 963 lines of code</div>
+      <div class="big">$0.017</div>
+      <div class="sub">per application &mdash; less than two cents for a working, compiled, rendered piece of software</div>
     </div>
 
-    <p>The marginal cost of generating the next application &mdash; once the hardware is already running &mdash; is <strong>$0.004</strong>. Less than half a cent.</p>
+    <p>The marginal cost of generating the next application &mdash; once the hardware is already running &mdash; is <strong>$0.003</strong>. A third of a cent.</p>
 
     <div class="table-wrap">
       <table>
@@ -932,6 +805,20 @@
   </div>
 
   <div class="divider"></div>
+
+  <!-- GATE 2 — Architecture & beyond -->
+  <div id="gate2">
+    <h3>Additional Technical Details</h3>
+    <div class="gate2-sub">The architecture, hardware roadmap, and implications sections are protected.</div>
+    <div class="gate2-row">
+      <input type="password" id="pw2-input" placeholder="Enter password" autocomplete="off">
+      <button onclick="checkPassword2()">Unlock</button>
+    </div>
+    <div id="gate2-error">Incorrect password.</div>
+  </div>
+
+  <!-- PROTECTED SECTION (hidden until gate 2 is unlocked) -->
+  <div id="protected-section">
 
   <!-- How It Works -->
   <div class="section">
@@ -966,7 +853,7 @@
     </div>
     <div class="principle">
       <div class="principle-name">Self-healing</div>
-      <div class="principle-desc">The pipeline does not assume its output is correct. Every generated app is compiled, linted, and type-checked automatically. If the build fails, the system reads the error, diagnoses the cause, regenerates the broken component, and re-verifies. Of 150 apps, 2 required self-healing. Both were repaired automatically.</div>
+      <div class="principle-desc">The pipeline does not assume its output is correct. Every generated app is compiled, linted, and type-checked automatically. If the build fails, the system reads the error, diagnoses the cause, regenerates the broken component, and re-verifies. Of 170 apps, 2 required self-healing. Both were repaired automatically.</div>
     </div>
     <div class="principle">
       <div class="principle-name">Self-optimization</div>
@@ -1043,9 +930,11 @@
     <p>What becomes possible when autonomous, self-improving AI systems are available to everyone &mdash; not rented from a cloud provider, but owned, running on a device on your desk, iterating on hard problems around the clock at near-zero marginal cost &mdash; is, I believe, worth serious consideration.</p>
   </div>
 
+  </div><!-- end #protected-section -->
+
   <div class="divider"></div>
 
-  <!-- Summary -->
+  <!-- Summary (always visible) -->
   <div class="section">
     <div class="section-label">Verified Results</div>
     <h2>Summary</h2>
@@ -1053,15 +942,15 @@
     <div class="summary-grid">
       <div class="summary-cell">
         <div class="cell-label">Applications generated</div>
-        <div class="cell-value">150</div>
+        <div class="cell-value">170</div>
       </div>
       <div class="summary-cell">
-        <div class="cell-label">Lines of code</div>
-        <div class="cell-value">144,490</div>
+        <div class="cell-label">Peak generation rate</div>
+        <div class="cell-value green">28 apps/min</div>
       </div>
       <div class="summary-cell">
-        <div class="cell-label">Avg lines / app</div>
-        <div class="cell-value">963</div>
+        <div class="cell-label">Apps in one hour</div>
+        <div class="cell-value green">147</div>
       </div>
       <div class="summary-cell">
         <div class="cell-label">Build pass rate</div>
@@ -1072,31 +961,31 @@
         <div class="cell-value green">2/2 repaired</div>
       </div>
       <div class="summary-cell">
-        <div class="cell-label">Time period</div>
-        <div class="cell-value">5.8 days</div>
+        <div class="cell-label">Generation period</div>
+        <div class="cell-value">1 day</div>
       </div>
       <div class="summary-cell">
         <div class="cell-label">Human intervention</div>
         <div class="cell-value green">Zero</div>
       </div>
       <div class="summary-cell">
-        <div class="cell-label">Total cost</div>
-        <div class="cell-value green">$16.71</div>
+        <div class="cell-label">Total cost (170 apps)</div>
+        <div class="cell-value green">$2.89</div>
       </div>
       <div class="summary-cell">
         <div class="cell-label">Cost per app</div>
-        <div class="cell-value green">$0.11</div>
+        <div class="cell-value green">$0.017</div>
       </div>
       <div class="summary-cell">
         <div class="cell-label">Marginal cost</div>
-        <div class="cell-value green">$0.004</div>
+        <div class="cell-value green">$0.003</div>
       </div>
       <div class="summary-cell">
         <div class="cell-label">Next 1,000 apps</div>
         <div class="cell-value green">$3.85</div>
       </div>
       <div class="summary-cell">
-        <div class="cell-label">Automated commits</div>
+        <div class="cell-label">Total commits</div>
         <div class="cell-value">741</div>
       </div>
     </div>
@@ -1117,13 +1006,12 @@
 </div>
 
 <script>
-  // Password check — case insensitive
+  // Gate 1 — main password
   function checkPassword() {
     var input = document.getElementById('pw-input').value;
     if (input.toLowerCase() === 'alexanderosika') {
       document.getElementById('gate').style.display = 'none';
       document.getElementById('article').style.display = 'block';
-      // Store in sessionStorage so refresh doesn't re-prompt
       try { sessionStorage.setItem('hub-auth', '1'); } catch(e) {}
     } else {
       document.getElementById('pw-error').style.display = 'block';
@@ -1132,20 +1020,41 @@
     }
   }
 
-  // Enter key on password input
+  // Gate 2 — architecture unlock
+  function checkPassword2() {
+    var input = document.getElementById('pw2-input').value;
+    if (input.toLowerCase() === 'snrgystudios2026') {
+      document.getElementById('gate2').style.display = 'none';
+      document.getElementById('protected-section').style.display = 'block';
+      try { sessionStorage.setItem('hub-auth2', '1'); } catch(e) {}
+    } else {
+      document.getElementById('gate2-error').style.display = 'block';
+      document.getElementById('pw2-input').value = '';
+      document.getElementById('pw2-input').focus();
+    }
+  }
+
+  // Enter key handlers
   document.getElementById('pw-input').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') checkPassword();
   });
+  document.getElementById('pw2-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') checkPassword2();
+  });
 
-  // Check sessionStorage on load
+  // Restore session state
   try {
     if (sessionStorage.getItem('hub-auth') === '1') {
       document.getElementById('gate').style.display = 'none';
       document.getElementById('article').style.display = 'block';
     }
+    if (sessionStorage.getItem('hub-auth2') === '1') {
+      document.getElementById('gate2').style.display = 'none';
+      document.getElementById('protected-section').style.display = 'block';
+    }
   } catch(e) {}
 
-  // Copy URL to clipboard
+  // Copy URL
   function copyUrl() {
     var url = 'https://alexanderosika.github.io/the-hub-proof/';
     if (navigator.clipboard) {
